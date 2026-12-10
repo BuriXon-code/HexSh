@@ -5,11 +5,8 @@
 # Name: HexSh - Hex Editor (c) 2025          #
 # Description: Hexadecimal text editor in    #
 #              bash.                         #
-# Version: v 1.0                             #
-# Changelog: release                         #
-# Todo: Optimize ASCII preview.              #
-#       Update 'help' display.               #
-#       Fix undo/redo after deleting.        #
+# Version: v 1.1                             #
+# Changelog: added siwinch handler           #
 ##############################################
 
 # FIND PACKAGE MANAGER
@@ -207,7 +204,7 @@ help() {
 		echo -e "\nBackups of edited files are stored in \$HOME/.cache/BuriXon-code/HexSh/ directory."
 		echo -e "\e[J\n\n\n"
 	fi
-	echo -e "\e[?7l\e[$(( $(tput lines) - 2 ));1H\e[44m\e[97m$(printf '%*s' $(( $(tput cols) + 10 )) | tr ' ' ' ')\r\e[K+ BuriXon-code 2025 (c) version 1.0 beta\e[0m\e[?7h"
+	echo -e "\e[?7l\e[$(( $(tput lines) - 2 ));1H\e[44m\e[97m$(printf '%*s' $(( $(tput cols) + 10 )) | tr ' ' ' ')\r\e[K+ BuriXon-code 2025 (c) version 1.1 beta\e[0m\e[?7h"
 }
 
 # SOME VARIABLES
@@ -361,6 +358,7 @@ clear
 # RECEIVE SIGNALS
 trap 'warning="Press Q to exit."; draw_screen' SIGINT # CTRL+C INTERRUPT SIGNAL
 trap 'warning="Suspending is disabled."; draw_screen' SIGTSTP # CTRL+Z SUSPEND SIGNAL
+trap 'draw_screen' SIGWINCH # WINDOW SIZE CHANGE
 trap cleanup EXIT # EXIT EXECUTES CLEANUP
 
 # HANDLE FILE FOR REDO/UNDO
